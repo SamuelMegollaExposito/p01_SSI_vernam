@@ -1,3 +1,20 @@
+
+// Universidad de La Laguna
+// Escuela Superior de Ingeniería y Tecnología
+// Grado en Ingeniería Informática
+// Asignatura: Seguridad en Sistemas Informáticos
+// Curso: 3º
+// Práctica 1: Cifrado Vernam
+// Autor: Samuel Megolla Expósito
+// Correo: alu0101567198@ull.edu.es
+// Fecha: 30/01/2026
+// Archivo: main.cpp
+// Descripción: Implementación del cifrado Vernam.
+// Este programa permite cifrar y descifrar mensajes 
+// utilizando una clave aleatoria del mismo tamaño que el mensaje.
+// Requisitos: Compilador C++14 o superior.
+// Historial de revisiones
+// 30/1/2026 - Creación (primera versión) del código
 #include <iostream>
 #include <string>
 #include <bitset>
