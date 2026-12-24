@@ -15,13 +15,19 @@
 // Requisitos: Compilador C++14 o superior.
 // Historial de revisiones
 // 30/1/2026 - Creación (primera versión) del código
+// 24/12/2026 - Documentación de las funciones y clave generada con std::random_device
+
 #include <iostream>
 #include <string>
 #include <bitset>
-#include <cstdlib>
-#include <ctime>
+#include <cstddef>
+#include <random>
 
-// Convierte un texto ASCII a binario
+/**
+ * @brief Convierte un texto a binario.
+ * @param texto Texto a convertir.
+ * @return Cadena de ceros y unos, con 8 bits por byte.
+ */
 std::string textoABinario(const std::string& texto) {
     std::string binario = "";
     for (char c : texto) {
@@ -31,17 +37,26 @@ std::string textoABinario(const std::string& texto) {
     return binario;
 }
 
-// Convierte binario a texto ASCII
+/**
+ * @brief Convierte una cadena binaria a texto.
+ * @param binario Cadena de ceros y unos cuya longitud es múltiplo de 8.
+ * @return Texto correspondiente.
+ */
 std::string binarioATexto(const std::string& binario) {
     std::string texto = "";
     for (size_t i = 0; i < binario.size(); i += 8) {
         std::bitset<8> bits(binario.substr(i, 8)); // Toma 8 bits
-        texto += static_cast<char>(bits.to_ulong()); // Convierte de bits a unsingned long y luego a char
+        texto += static_cast<char>(bits.to_ulong()); // Convierte de bits a unsigned long y luego a char
     }
     return texto;
 }
 
-// Aplica XOR bit a bit
+/**
+ * @brief Aplica XOR bit a bit entre dos cadenas binarias.
+ * @param bin1 Primera cadena.
+ * @param bin2 Segunda cadena, al menos tan larga como la primera.
+ * @return Cadena binaria con el resultado.
+ */
 std::string xorBinario(const std::string& bin1, const std::string& bin2) {
     std::string resultado = "";
     for (size_t i = 0; i < bin1.size(); i++) {
@@ -50,18 +65,28 @@ std::string xorBinario(const std::string& bin1, const std::string& bin2) {
     return resultado;
 }
 
-// Genera una clave binaria aleatoria
+/**
+ * @brief Genera una clave binaria aleatoria.
+ * @details Usa std::random_device porque la seguridad de Vernam depende de que la
+ * clave no se pueda predecir ni se repita.
+ * @param longitud Número de bits de la clave.
+ * @return Cadena de ceros y unos.
+ */
 std::string generarClaveAleatoria(size_t longitud) {
+    std::random_device generador;
+    std::uniform_int_distribution<int> bit(0, 1);
     std::string clave = "";
     for (size_t i = 0; i < longitud; i++) {
-        clave += (std::rand() % 2) ? '1' : '0'; // Genera 0 o 1 aleatoriamente
+        clave += bit(generador) ? '1' : '0'; // Genera 0 o 1 aleatoriamente
     }
     return clave;
 }
 
+/**
+ * @brief Pide un mensaje, lo cifra con una clave aleatoria y lo descifra.
+ * @return 0 al terminar.
+ */
 int main() {
-    std::srand(std::time(nullptr)); // Semilla aleatoria
-
     std::string mensaje;
 
     std::cout << "Introduce el mensaje: ";
